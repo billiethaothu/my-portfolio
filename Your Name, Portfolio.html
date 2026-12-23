@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Name, Portfolio</title>
+<meta name="claude:search" content="A personal portfolio template with an introduction, stacked project covers, a filterable certificate list, experience and skills. Centered type and a pill menu with a soft purple and pink gradient. Content is placeholder text to replace.">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;700&display=swap" rel="stylesheet">
+    
+<style>
+:root{--bg:#fefaff;--ink:#12142b;--mute:#565a75;--blue:#5b3fc4;--on:#fff;--line:#c9ccdd;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10122a;--ink:#eef0ff;--mute:#a6a9c8;--blue:#c3b2ff;--on:#10122a;--line:#31345a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10122a;--ink:#eef0ff;--mute:#a6a9c8;--blue:#c3b2ff;--on:#10122a;--line:#31345a;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Neue Montreal","Inter Tight",system-ui,sans-serif}
+main,nav,footer{max-width:1100px;margin:auto;padding-inline:24px}
+a{color:inherit}
+h2{font-size:clamp(2rem,5vw,3.5rem);line-height:1.05;margin-bottom:32px}
+h3{font-size:1.5rem;line-height:1.2}
+section{padding-top:110px}
+.lead{max-width:34em;font-size:1.25rem;color:var(--mute)}
+.btn{display:inline-block;margin:28px 12px 0 0;padding:12px 24px;border:2px solid var(--blue);border-radius:99px;text-decoration:none}
+.fill{background:var(--blue);color:var(--on)}
+.work{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);min-height:420px;margin-bottom:48px;padding:clamp(24px,5vw,56px);border-radius:28px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;background:var(--c);color:#12142b}
+.work h3{font-size:clamp(2rem,6vw,4.5rem)}
+.work p{max-width:32em}
+.row{display:grid;grid-template-columns:1fr 2fr;gap:8px 32px;padding:24px 0;border-top:1px solid var(--line)}
+.mute{color:var(--mute)}
+button{font:inherit;cursor:pointer;background:none;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:6px 18px;margin:0 8px 8px 0}
+button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:20px}
+.certs a{border:1px solid var(--line);border-top:8px solid var(--blue);padding:24px;text-decoration:none;min-height:170px;display:flex;flex-direction:column;justify-content:space-between}
+.certs a:hover{background:var(--blue);color:var(--on)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+footer{padding-block:120px 48px}
+@media(max-width:640px){.row{grid-template-columns:1fr}.work{position:static}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+nav{position:fixed;z-index:9;top:calc(env(safe-area-inset-top,0px) + 30px);left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:6px;width:max-content;max-width:calc(100% - 24px);background:var(--bg);border:1px solid var(--line);border-radius:99px;box-shadow:0 6px 24px #6a4bc422}
+nav a{text-decoration:none;padding:12px clamp(9px,2.4vw,24px);border-radius:99px;font-size:15px}
+nav a[aria-current]{background:#d9d0ff;color:#12142b}
+.hero{--a:#d9c6f7;--b:#d5e0fc;--d:#f6d4f3;margin:16px;min-height:calc(100svh - 32px);border-radius:24px;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 24px 90px;background:radial-gradient(at 80% 12%,var(--a),transparent 50%),radial-gradient(at 62% 52%,var(--b),transparent 45%),radial-gradient(at 28% 88%,var(--a),transparent 50%),radial-gradient(at 2% 2%,var(--d),transparent 40%),radial-gradient(at 98% 95%,var(--d),transparent 40%),#eeeafb;background-color:#eeeafb;color:#0c0c14}
+.hero h1{font-size:clamp(1.9rem,3.6vw,3rem);line-height:1.2;letter-spacing:-.02em;margin-bottom:28px}
+.hero p{font-weight:300;font-size:1.15rem;max-width:34em}
+.hero small{position:absolute;font-size:15px;font-weight:300}
+.status{top:104px;left:40px}.status:before{content:"●";margin-right:14px}
+.upd{bottom:36px;left:40px}.clock{bottom:36px;right:40px}
+@media(min-width:1000px){.status{top:42px}}
+@media(max-width:640px){.upd{bottom:52px;left:0;right:0}.clock{bottom:24px;left:0;right:0}.status{left:0;right:0}}
+h2{text-align:center}
+section{scroll-margin-top:20px}
+.up{opacity:0;translate:0 28px;transition:.7s}.up.in{opacity:1;translate:0}
+#load{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:var(--bg);font-size:1.6rem;animation:bye .4s 1s forwards}
+@keyframes bye{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#load{display:none}.up{opacity:1;translate:0;transition:none}}
+@media(max-width:480px){nav{gap:0;padding:4px}nav a{font-size:12.5px;padding:10px 8px}}
+    
+/* Design hovering "View project" button */
+    .body{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:end}
+.shot{position:relative;display:block;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#ffffff80;transition:translate .3s,box-shadow .3s}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.shot span{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:1.25rem;background:#12142b66;color:#fff;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .3s}
+.shot:hover,.shot:focus-visible{translate:0 -6px;box-shadow:0 18px 36px #12142b40}
+.shot:hover span,.shot:focus-visible span{opacity:1}
+@media(hover:none){.shot span{inset:auto 12px 12px auto;padding:6px 16px;border-radius:99px;font-size:1rem;opacity:1}}
+@media(max-width:640px){.body{grid-template-columns:1fr}}
+/* Design hovering "View project" button - END*/
+
+/* Design certificate widget */
+    #certs{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 32px)/3);gap:16px;margin-top:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.cert:nth-child(3n+1){scroll-snap-align:start}
+.cert{border:1px solid var(--line);border-top:8px solid var(--blue);padding:16px}
+.cert h3{font-size:1.15rem;margin-top:12px}
+.thumb{display:block;width:100%;margin:0;padding:0;border-radius:8px;overflow:hidden;aspect-ratio:4/3;cursor:zoom-in}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.car{position:relative}
+.arrows button{position:absolute;top:50%;translate:0 -50%;z-index:2;width:44px;height:44px;margin:0;padding:0;background:var(--bg);box-shadow:0 4px 14px #0004}
+#prev{left:-22px}#next{right:-22px}
+#box{margin:auto;padding:12px;border:0;border-radius:16px;background:var(--bg);color:var(--ink);max-width:min(92vw,1000px);text-align:right}
+#box img{display:block;max-width:100%;max-height:75vh;margin:auto}
+#box::backdrop{background:#000c}
+@media(max-width:900px){.cert{scroll-snap-align:start}#certs{grid-auto-columns:calc((100% - 16px)/2)}}
+@media(max-width:560px){#certs{grid-auto-columns:100%}}
+ /* Design certificate widget - END */
+    
+</style>    
+    
+</head>
+<body>
+<div id="load" aria-hidden="true">Hello.</div>
+<nav><a href="#home" aria-current="true">Home</a><a href="#projects">Work</a><a href="#certificates">Certificates</a><a href="#experience">Resume</a><a href="#contact">Contact</a></nav>
+<header class="hero" id="home">
+<small class="status">Currently open to new roles</small>
+<h1>Hey there, I’m Billie.<br>A Business Analyst & Data Enthusiast.</h1>
+<p>Currently working in E-commerce, I'm pivoting into Data field. <br> Figuring things out one stack at a time.</p>
+<small class="upd">Last updated in December 2026</small><small class="clock" id="clock"></small>
+</header>
+    
+<main>
+<section id="projects"><h2>Selected projects</h2><div id="works"></div></section>
+<section id="certificates"><h2>Certificates</h2><div id="filters"></div>
+    <div class="car">
+    <div id="certs"></div>
+        <div class="arrows"><button type="button" id="prev" aria-label="Previous certificates">←</button><button type="button" id="next" aria-label="Next certificates">→</button></div>
+    </div>
+    <dialog id="box"><button type="button" id="close">Close</button><img id="big" alt=""></dialog>
+    </section>
+<section id="experience"><h2>Experience</h2><div id="jobs"></div></section>
+<section id="skills"><h2>Skills and tools</h2>
+<div class="row"><h3>Tools</h3><p>Google Sheet, Excel, SQL, CSS</p></div>
+<div class="row"><h3>Languages</h3><p>Vietnamese (native), English (C1)</p></div>
+</section>
+</main>
+    
+<footer id="contact"><h2>Let’s work together.</h2><p class="lead">thaont581@gmail.com</p><p>GitHub: [your link]</p></footer>
+
+<script>
+// EDIT YOUR CONTENT HERE
+const projects=[
+ {name:"Project one: <br> Shopee Shop Owner",img:"project1.png",text:"Built a data-driven business model for a home-based matcha gift set shop with a 50M VND startup budget. Developed cash flow dashboards to track sales performance, profitability, inventory, and working capital. The project achieved a 15.5% net profit margin.",tools:"Tools: Google Sheet, Shopee",link:"https://docs.google.com/spreadsheets/d/1sLVUzG7Xu0WTKMazXVUjOPQ8ltGbdYVrxwadFswIvt0/edit?usp=drive_link",color:"#ddd4ff"},
+ {name:"Project two: <br> Email Marketing Automation",img:"project2.png",text:"Many sales leads did not convert after the first call, and following up with each one manually was repetitive. I built an email nurturing flow that organised these leads in Google Sheets, segmented them by product, level and cohort, and sent personalised Mailchimp campaigns while tracking opens and clicks. It replaced manual chasing with a repeatable way to keep leads warm and re-engage them for a meeting.",tools:"Tools: Google Sheet, Mailchimp",link:"https://docs.google.com/spreadsheets/d/1IJtR5ORejPg7RivL-jJo0Z4lii3DwUs8rUSHqV2lhTE/edit?usp=drive_link",color:"#fbd7f0"},
+ {name:"Project three: VP Sales of Headhunting Agency",img:"project3.png",text:"Companies and Language centers in Vietnam needed people but lacked a reliable way to find and keep them. As VP Sales, I managed the sales and matching pipeline, from cold leads and revenue forecasting to candidate matching, retention and renewals, against an annual target of about 100 placements at $1,000 per contract, with a 20% yearly growth commitment.",tools:"Tools: Google Sheet, Candidate Portal",link:"https://docs.google.com/spreadsheets/d/1lm7MjuntV0YzMIsXD-vFOsi2GbVuHxWqEg84gEZJBtw/edit?gid=488695410#gid=488695410",color:"#d5e2ff"}];
+const certs=[
+ {name:"Computer Science",by:"Harvard",img:"cert1.png",link:"https://drive.google.com/file/d/1mxM4Ns-swNco--xS1KLeYBXdnWl1M3fQ/view?usp=drive_link"},
+{name:"AI Fluency", by: "Claude",img:"claude-cert.jpg", link:"https://drive.google.com/file/d/1tmLdVzD1p3h0ipSsJL2A1P-fmNtHxp7i/view?usp=drive_link"},
+ {name:"Data Analyst",by:"Microsoft",img:"certinprogress.png",link:"#certificates"},
+ {name:"Bachelor of Business Administration",by:"Hanoi University",img:"hanu.jpeg"},
+      {name:"IELTS 7.0", by:"British Council", img:"bc1.png"}];
+const jobs=[
+ {when:"2023 to 2026",role:"Customer Support, Shopify App marketplace",text:"Support merchants with web development and boost sales"},
+ {when:"2019 to 2022",role:"Solution Support, Base platform",text:"Design operational workflows and automations"}];
+
+const $=id=>document.getElementById(id);
+$("works").innerHTML=projects.map(p=>`<article class="work" style="--c:${p.color}"><h3>${p.name}</h3><div class="body"><div><p>${p.text}</p><p>${p.tools}</p></div><a class="shot" href="${p.link}" target="_blank" rel="noopener noreferrer" aria-label="View project: ${p.name} (opens in a new tab)">${p.img?`<img src="${p.img}" alt="">`:""}<span>View project</span></a></div></article>`).join("");
+$("jobs").innerHTML=jobs.map(j=>`<div class="row"><p class="mute">${j.when}</p><div><h3>${j.role}</h3><p>${j.text}</p></div></div>`).join("");
+function show(f){
+ $("certs").innerHTML=certs.filter(c=>f==="All"||c.name===f).map(c=>`<article class="cert"><button type="button" class="thumb" aria-label="Enlarge ${c.name}"><img src="${c.img}" alt="${c.name}"></button><h3>${c.name}</h3><p>${c.by} </p>${c.link&&c.link[0]!=="#"?`<a href="${c.link}" target="_blank" rel="noopener noreferrer">Verified</a>`:""}</article>`).join("");
+ $("certs").scrollLeft=0;
+ document.querySelector(".arrows").hidden=$("certs").scrollWidth<=$("certs").clientWidth+1;
+ [...$("filters").children].forEach(b=>b.setAttribute("aria-pressed",b.textContent===f));
+}
+$("certs").onclick=e=>{const t=e.target.closest(".thumb");if(!t)return;const i=t.firstElementChild;$("big").src=i.src;$("big").alt=i.alt;$("box").showModal()};
+$("close").onclick=()=>$("box").close();
+$("box").onclick=e=>{if(e.target===$("box"))$("box").close()};
+const slide=d=>$("certs").scrollBy({left:d*($("certs").clientWidth+16),behavior:"smooth"});
+$("prev").onclick=()=>slide(-1);$("next").onclick=()=>slide(1);
+["All",...new Set(certs.map(c=>c.name))].forEach(n=>{const b=document.createElement("button");b.textContent=n;b.onclick=()=>show(n);$("filters").append(b)});
+show("All");
+const tick=()=>$("clock").textContent=new Date().toLocaleTimeString("en-US",{timeZone:"Asia/Ho_Chi_Minh"})+" Vietnam time";
+tick();setInterval(tick,1000);
+const links=[...document.querySelectorAll("nav a")];
+addEventListener("scroll",()=>{let cur=links[0];links.forEach(a=>{if(document.querySelector(a.hash).getBoundingClientRect().top<innerHeight/2)cur=a});links.forEach(a=>a===cur?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"))},{passive:true});
+if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}));document.querySelectorAll("section h2,.row,#certs").forEach(el=>{el.classList.add("up");io.observe(el)})}
+</script>
+</body>
+</html>
