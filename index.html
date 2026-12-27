@@ -86,13 +86,18 @@ section{scroll-margin-top:20px}
     .head{position:relative}
 .all{position:absolute;right:0;bottom:-28px;font-size:15px}
 @media(max-width:800px){.all{position:static;display:block;text-align:center;margin:-16px 0 24px}}
-    
+
+/* style theme appearance switcher */
+    #theme{width:42px;height:42px;margin:0;padding:0;border:0;border-radius:50%;font-size:20px;line-height:1;flex:none;align-self:center}
+@media(max-width:480px){nav a{font-size:11.5px;padding:10px 6px}#theme{width:32px;height:32px}}
+:root[data-theme="dark"] .hero{--a:#3b2a6b;--b:#1f3560;--d:#4a2554;background-color:#17152f;background-image:radial-gradient(at 80% 12%,var(--a),transparent 50%),radial-gradient(at 62% 52%,var(--b),transparent 45%),radial-gradient(at 28% 88%,var(--a),transparent 50%),radial-gradient(at 2% 2%,var(--d),transparent 40%),radial-gradient(at 98% 95%,var(--d),transparent 40%);color:#eef0ff}
 </style>    
     
 </head>
 <body>
 <div id="load" aria-hidden="true">Hello.</div>
-<nav><a href="#home" aria-current="true">Home</a><a href="#projects">Work</a><a href="#certificates">Certificates</a><a href="#experience">Resume</a><a href="#contact">Contact</a></nav>
+<nav><a href="#home" aria-current="true">Home</a><a href="#projects">Work</a><a href="#certificates">Certificates</a><a href="#experience">Resume</a><a href="#contact">Contact</a>
+    <button type="button" id="theme"></button></nav>
 <header class="hero" id="home">
 <small class="status">Currently open to new roles</small>
 <h1>Hey there, I’m Billie.<br>A Business Analyst & Data Enthusiast.</h1>
@@ -155,6 +160,29 @@ tick();setInterval(tick,1000);
 const links=[...document.querySelectorAll("nav a")];
 addEventListener("scroll",()=>{let cur=links[0];links.forEach(a=>{if(document.querySelector(a.hash).getBoundingClientRect().top<innerHeight/2)cur=a});links.forEach(a=>a===cur?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"))},{passive:true});
 if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}));document.querySelectorAll("section h2,.row,#certs").forEach(el=>{el.classList.add("up");io.observe(el)})}
+</script>
+
+<script>
+    // Theme Appearance switcher
+(()=>{
+ const root=document.documentElement, b=document.getElementById("theme");
+ const mq=matchMedia("(prefers-color-scheme: dark)");
+ const isDark=()=>root.dataset.theme==="dark";
+ let saved;
+ try{saved=localStorage.getItem("theme")}catch(e){}
+ const set=t=>{
+  root.dataset.theme=t;
+  b.textContent=t==="dark"?"☀︎":"☾";
+  b.setAttribute("aria-label",t==="dark"?"Switch to light mode":"Switch to dark mode");
+ };
+ set(saved||(mq.matches?"dark":"light"));
+ mq.addEventListener("change",e=>{if(!saved)set(e.matches?"dark":"light")});
+ b.onclick=()=>{
+  saved=isDark()?"light":"dark";
+  set(saved);
+  try{localStorage.setItem("theme",saved)}catch(e){}
+ };
+})();
 </script>
 </body>
 </html>
