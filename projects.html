@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All projects</title>
+<link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<main>
+<a href="index.html">← Home</a>
+<h1>All projects</h1>
+<div class="grid" id="grid"></div>
+</main>
+<script src="projects.js"></script>
+<script>
+document.getElementById("grid").innerHTML=projects.map(p=>`<a class="item" href="${p.page}"><span class="preview" style="background:${p.color}">${p.img?`<img src="${p.img}" alt="">`:""}</span><h2>${p.name}</h2></a>`).join("");
+</script>
+</body>
+</html>
